@@ -32,7 +32,6 @@ func day2(input string) {
 			partOne += countInvalid(rng)
 			partTwo += solvePartTwo(rng)
 		}
-		fmt.Println(line)
 	}
 
 	if err := scanner.Err(); err != nil {

@@ -12,6 +12,8 @@ func init() {
 	Solutions["day6"] = day6
 }
 
+// This is sensitive to spaces in the input file
+// It's possible that vscode's auto trim might mess with the input fiel.
 func day6(input string) {
 	var partOne, partTwo int
 

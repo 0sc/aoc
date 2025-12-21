@@ -58,25 +58,13 @@ func day5(input string) {
 	sortIngredientRange(idRanges)
 	merged := mergeOverlaps(idRanges)
 
-	// fmt.Println("ingredients", ingredients)
-	// fmt.Println("ranges", idRanges)
-	// fmt.Println("merged", merged)
-
 	partOne = countFresh(ingredients, merged)
 	partTwo = countFreshIDs(merged) + len(merged)
-
-	// fmt.Println("altval", countLiteral(merged))
 
 	fmt.Printf("Part1: %d, Part2: %d\n", partOne, partTwo)
 }
 
 func countFresh[T cmp.Ordered](ingr []T, idRngs []valRange[T]) int {
-	// fmt.Println("1 is found in:", rangeBSearch(T(1), idRngs))
-	// fmt.Println("3 is found in:", rangeBSearch(T(3), idRngs))
-	// fmt.Println("9 is found in:", rangeBSearch(T(9), idRngs))
-	// fmt.Println("11 is found in:", rangeBSearch(T(11), idRngs))
-	// fmt.Println("20 is found in:", rangeBSearch(T(20), idRngs))
-	// fmt.Println("21 is found in:", rangeBSearch(T(21), idRngs))
 	var ans int
 	for _, v := range ingr {
 		if rangeBSearch(v, idRngs) > -1 {
@@ -129,9 +117,7 @@ func rangeBSearch[T cmp.Ordered](val T, rngs []valRange[T]) int {
 	l, r := 0, len(rngs)
 	for l < r {
 		m := (l + r) / 2
-		// fmt.Println("left", l, "right", r, "chekcing", val)
 		vr := rngs[m]
-		// fmt.Println("left", l, "right", r, "chekcing", val, "between", vr)
 		if vr.start() <= val && vr.end() >= val {
 			return m
 		}
